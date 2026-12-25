@@ -69,7 +69,7 @@ jobs:
 
   ios-adhoc:
     name: Build iOS Ad-Hoc IPA
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
