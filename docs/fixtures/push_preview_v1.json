@@ -1,0 +1,28 @@
+{
+  "warning": "SYNTHETIC PUBLIC TEST KEYS. Never use these keys in production.",
+  "scheme": "X25519 + HKDF-SHA256 + AES-256-GCM; outer Ed25519 over raw decoded p JSON bytes",
+  "recipient_private_key": "AAIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eH2A=",
+  "recipient_public_key": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9/AsrhtHHw=",
+  "sender_signing_seed": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8=",
+  "sender_public_key": "T9CZzNR9eJPf6ewkQU7LDZtUICMqrTDZHEZb4zy+ZcQ=",
+  "room_id": "10000000-0000-4000-8000-000000000011",
+  "message_id": "20000000-0000-4000-8000-000000000011",
+  "device_id": "30000000-0000-4000-8000-000000000011",
+  "preview": {
+    "server": "Public fixture space",
+    "nickname": "Finch",
+    "text": "Synthetic message — नमस्ते 👋"
+  },
+  "envelope": {
+    "v": 1,
+    "room": "10000000-0000-4000-8000-000000000011",
+    "message": "20000000-0000-4000-8000-000000000011",
+    "device": "30000000-0000-4000-8000-000000000011",
+    "sender": "T9CZzNR9eJPf6ewkQU7LDZtUICMqrTDZHEZb4zy+ZcQ=",
+    "e": "rqVeDA+SZzegVwu6HniGvlYTUPcNIQuR/58NoFICHww=",
+    "s": "7T4yjh229HWWnAtwSdilfQ==",
+    "n": "+t7ZXCCVabGYbfbQ",
+    "c": "CcyaQQGnxGMpIhaznIptmI2eGn2QexzwoQpEE8TMCmnKnPIXYCcMqSi+abCDtxl24slfvRtW3LZ9w42JA//QBGgQeotRB3YlW27VXnjDKFUBU26Vwq0Kku9ZCJ8H0lu1DRHteCcLat8vZtCWi3NBwhb4LpFdQZzA4Ann"
+  },
+  "outer": "{\"p\":\"eyJ2IjoxLCJyb29tIjoiMTAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDExIiwibWVzc2FnZSI6IjIwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAxMSIsImRldmljZSI6IjMwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAxMSIsInNlbmRlciI6IlQ5Q1p6TlI5ZUpQZjZld2tRVTdMRFp0VUlDTXFyVERaSEVaYjR6eStaY1E9IiwiZSI6InJxVmVEQStTWnplZ1Z3dTZIbmlHdmxZVFVQY05JUXVSLzU4Tm9GSUNId3c9IiwicyI6IjdUNHlqaDIyOUhXV25BdHdTZGlsZlE9PSIsIm4iOiIrdDdaWENDVmFiR1liZmJRIiwiYyI6IkNjeWFRUUdueEdNcEloYXpuSXB0bUkyZUduMlFleHp3b1FwRUU4VE1DbW5LblBJWFlDY01xU2krYWJDRHR4bDI0c2xmdlJ0VzNMWjl3NDJKQS8vUUJHZ1Flb3RSQjNZbFcyN1ZYbmpES0ZVQlUyNlZ3cTBLa3U5WkNKOEgwbHUxRFJIdGVDY0xhdDh2WnRDV2kzTkJ3aGI0THBGZFFaekE0QW5uIn0=\",\"sig\":\"t9YcoVMrOR9h3z3fXttMtw03vbpVWwPo3ZjUEqW3W0ELLyX+ExkQq5WnnrARP7Bya+8z0EBEe1CcYY9HyDMdCA==\"}"
+}

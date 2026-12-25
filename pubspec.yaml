@@ -1,0 +1,56 @@
+name: veil
+description: Anonymous device-keyed MLS chat over Supabase Broadcast.
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: '>=3.12.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: 2.6.1
+  flutter_secure_storage: ^9.2.4
+  flutter_rust_bridge: 2.13.0
+  supabase_flutter: ^2.10.0
+  drift: '>=2.28.0 <2.32.0'
+  sqlite3: ^2.9.0
+  sqlcipher_flutter_libs: ^0.6.8
+  path_provider: ^2.1.5
+  path: ^1.9.1
+  uuid: ^4.5.1
+  phosphor_icons: ^3.0.1
+  shared_preferences: ^2.5.3
+  bip39_mnemonic: ^4.0.0
+  cryptography: ^2.9.0
+  flutter_local_notifications: 22.3.2
+  qr_flutter: ^4.1.0
+  mobile_scanner: ^7.0.0
+  screen_brightness: ^2.1.2
+  record: ^6.0.0
+  just_audio: ^0.10.2
+  rust_lib_veil:
+    path: rust_builder
+dev_dependencies:
+  http: ^1.6.0
+  integration_test:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope-Variable.ttf
+          weight: 200
+        - asset: assets/fonts/Manrope-Variable.ttf
+          weight: 300
+        - asset: assets/fonts/Manrope-Variable.ttf
+          weight: 400
+        - asset: assets/fonts/Manrope-Variable.ttf
+          weight: 500
+        - asset: assets/fonts/Manrope-Variable.ttf
+          weight: 600
+        - asset: assets/fonts/Manrope-Variable.ttf
+          weight: 700
+        - asset: assets/fonts/Manrope-Variable.ttf
+          weight: 800

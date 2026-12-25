@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp" android:height="288dp"
+    android:viewportWidth="300" android:viewportHeight="300">
+    <!-- Android 12+ reserves a 288dp icon canvas. The center mark is 96dp. -->
+    <group android:translateX="100" android:translateY="100">
+        <path android:pathData="M16,22 L47,80 L79,22 M41,22 L66,67"
+            android:fillColor="@android:color/transparent"
+            android:strokeColor="@color/veil_launch_foreground" android:strokeWidth="6.3"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+    </group>
+</vector>

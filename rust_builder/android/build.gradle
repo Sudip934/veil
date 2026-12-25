@@ -1,0 +1,26 @@
+group 'com.flutter_rust_bridge.rust_lib_veil'
+version '1.0'
+
+// Reuse the host Flutter application's Android Gradle Plugin and NDK.
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.flutter_rust_bridge.rust_lib_veil'
+    compileSdkVersion 36
+    ndkVersion android.ndkVersion
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        minSdkVersion 23
+    }
+}
+
+apply from: "../cargokit/gradle/plugin.gradle"
+cargokit {
+    manifestDir = "../../rust"
+    libname = "rust_lib_veil"
+}

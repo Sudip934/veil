@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="veil_launch_background">#FFFFFF</color>
+    <color name="veil_launch_foreground">#000000</color>
+    <bool name="veil_launch_light_bars">true</bool>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Keep the line mark inside the adaptive icon's central safe zone. -->
+    <group android:translateX="18" android:translateY="18"
+        android:scaleX="0.72" android:scaleY="0.72">
+        <path android:pathData="M16,22 L47,80 L79,22 M41,22 L66,67"
+            android:fillColor="@android:color/transparent"
+            android:strokeColor="@android:color/white" android:strokeWidth="6.3"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+    </group>
+</vector>
