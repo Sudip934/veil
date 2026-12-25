@@ -1,4 +1,4 @@
-name: Release Builds (Android & iOS Ad-Hoc)
+name: Android Release Build
 
 on:
   workflow_dispatch:
@@ -65,84 +65,4 @@ jobs:
         with:
           name: veil-android-release
           path: release-output/veil-android-release.apk
-          retention-days: 30
-
-  ios-adhoc:
-    name: Build iOS Ad-Hoc IPA
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-apple-ios
-
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      - name: Install Apple Distribution certificate & provisioning profile
-        env:
-          IOS_P12_BASE64: ${{ secrets.IOS_P12_BASE64 }}
-          IOS_P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD }}
-          IOS_PROVISION_BASE64: ${{ secrets.IOS_PROVISION_BASE64 }}
-          KEYCHAIN_PASSWORD: ci-temp-keychain-pass
-        run: |
-          CERTIFICATE_PATH="$RUNNER_TEMP/build_certificate.p12"
-          PP_PATH="$RUNNER_TEMP/build_pp.mobileprovision"
-          KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
-
-          echo "$IOS_P12_BASE64" | base64 --decode > "$CERTIFICATE_PATH"
-          echo "$IOS_PROVISION_BASE64" | base64 --decode > "$PP_PATH"
-
-          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
-          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
-          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
-          security import "$CERTIFICATE_PATH" -P "$IOS_P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
-          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
-          security list-keychain -d user -s "$KEYCHAIN_PATH" login.keychain-db
-
-          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
-          PROFILE_UUID=$(/usr/libexec/PlistBuddy -c 'Print :UUID' /dev/stdin <<< "$(security cms -D -i "$PP_PATH")")
-          cp "$PP_PATH" "$HOME/Library/MobileDevice/Provisioning Profiles/${PROFILE_UUID}.mobileprovision"
-          echo "Installed provisioning profile UUID: $PROFILE_UUID"
-          security find-identity -v -p codesigning "$KEYCHAIN_PATH"
-
-      - name: Install Flutter dependencies
-        run: flutter pub get
-
-      - name: Build iOS Release (unsigned Flutter bundle)
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-        run: |
-          flutter build ios --release --no-codesign \
-            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
-            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
-
-      - name: Archive & Export iOS Ad-Hoc IPA
-        run: |
-          cd ios
-          xcodebuild -workspace Runner.xcworkspace \
-            -scheme Runner \
-            -configuration Release \
-            -sdk iphoneos \
-            -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
-            archive
-
-          xcodebuild -exportArchive \
-            -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
-            -exportOptionsPlist ExportOptions.plist \
-            -exportPath "$RUNNER_TEMP/ipa"
-
-          mkdir -p ../release-output
-          IPA_FILE=$(find "$RUNNER_TEMP/ipa" -name "*.ipa" | head -n 1)
-          cp "$IPA_FILE" ../release-output/veil-ios-adhoc.ipa
-
-      - name: Upload iOS Ad-Hoc IPA
-        uses: actions/upload-artifact@v4
-        with:
-          name: veil-ios-adhoc
-          path: release-output/veil-ios-adhoc.ipa
           retention-days: 30

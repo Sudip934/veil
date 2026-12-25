@@ -1,0 +1,48 @@
+workflows:
+  ios-adhoc:
+    name: Veil iOS Ad-Hoc IPA
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      ios_signing:
+        provisioning_profiles:
+          - veil_adhoc_profile
+        certificates:
+          - veil_dist_cert
+      vars:
+        SUPABASE_URL: "https://wrbkmsixxlcrihfazroq.supabase.co"
+        SUPABASE_ANON_KEY: "sb_publishable_5ptgRn031UT-tRkNYVLddg_JggKmhAT"
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install Rust toolchain for iOS
+        script: |
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable
+          fi
+          export PATH="$HOME/.cargo/bin:$PATH"
+          rustup target add aarch64-apple-ios
+          rustc --version
+          cargo --version
+
+      - name: Install Flutter dependencies
+        script: |
+          flutter pub get
+
+      - name: Set up iOS code signing
+        script: |
+          keychain initialize
+          keychain add-certificates
+          xcode-project use-profiles
+
+      - name: Build iOS Ad-Hoc IPA
+        script: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          flutter build ipa --release \
+            --export-options-plist=ios/ExportOptions.plist \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
